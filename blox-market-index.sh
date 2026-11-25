@@ -46,7 +46,7 @@ apply)
         "timestamp":{"type":"date"},"create_date":{"type":"date"},
         "game":{"type":"keyword"},"type":{"type":"keyword"},"action":{"type":"keyword"},
         "log_level":{"type":"byte"},"version":{"type":"long"},"facility":{"type":"keyword"},
-        "server_id":{"type":"keyword"},"user_id":{"type":"keyword"},"session_id":{"type":"keyword"},
+        "server_id":{"type":"keyword"},"user_id":{"type":"keyword"},"user_name":{"type":"keyword"},"session_id":{"type":"keyword"},
         "platform":{"type":"keyword"},"screen":{"type":"keyword"},"locale":{"type":"keyword"},
         "error_message":{"type":"text","fields":{"keyword":{"type":"keyword","ignore_above":512}}},
         "stack_trace":{"type":"text"},"script":{"type":"keyword"}}}}}'
@@ -57,7 +57,7 @@ apply)
 verify)
   es GET '_cat/indices/blox-market*?v&s=index&h=index,health,docs.count,creation.date.string'
   es GET 'blox-market-*/_ilm/explain?filter_path=indices.*.managed,indices.*.policy,indices.*.age,indices.*.phase,indices.*.step_info'
-  es GET 'blox-market-*/_mapping/field/user_id,log_level,error_message,create_date?filter_path=*.mappings.*.mapping'
+  es GET 'blox-market-*/_mapping/field/user_id,user_name,log_level,error_message,create_date?filter_path=*.mappings.*.mapping'
   # the last hour by type and action: the game writes, and every event is where the catalog says
   es GET 'blox-market-*/_search?size=0&filter_path=hits.total.value,aggregations.*.buckets.key,aggregations.*.buckets.doc_count' \
     '{"query":{"range":{"timestamp":{"gte":"now-1h"}}},"aggs":{"what":{"terms":{"script":"doc[\"type\"].value + \"/\" + doc[\"action\"].value","size":50}}}}'
