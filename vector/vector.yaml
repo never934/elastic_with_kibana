@@ -16,11 +16,14 @@ transforms:
     source: |
       .timestamp = now()
       # aigotchi backend logs go to their own index; the AiGotchi game's logs go to a day index that lives 90 days
-      # (card #55, aigotchi-retention.sh); everything else stays in unity-events
+      # (card #55, aigotchi-retention.sh); the Roblox game Blox Market — to its own day indices, 90 days too
+      # (blox-market-index.sh); everything else stays in unity-events
       .index = if .service == "aigotchi" {
         "aigotchi-events"
       } else if .game == "AiGotchi" {
         "unity-events-aigotchi-" + format_timestamp!(.timestamp, "%Y.%m.%d", "UTC")
+      } else if .game == "BloxMarket" {
+        "blox-market-" + format_timestamp!(.timestamp, "%Y.%m.%d", "UTC")
       } else {
         "unity-events"
       }

@@ -1,4 +1,5 @@
-# Route tests: docker run --rm -v $PWD/vector:/v:ro timberio/vector:0.36.0-alpine test /v/vector.yaml /v/tests.yaml
+# Route tests: docker run --rm -e VECTOR_UNITY_TOKEN=t -e ELASTIC_PASSWORD=t -v $PWD/vector:/v:ro \
+#   timberio/vector:0.36.0-alpine test /v/vector.yaml /v/tests.yaml
 tests:
   - name: the AiGotchi game goes to a day index by the receive time (card 55)
     inputs:
@@ -36,3 +37,17 @@ tests:
         conditions:
           - type: vrl
             source: assert_eq!(.index, "aigotchi-events")
+  - name: Blox Market goes to its own day index by the receive time (blox-market-index.sh)
+    inputs:
+      - insert_at: add_timestamp
+        type: log
+        log_fields:
+          game: BloxMarket
+          type: session
+          action: join
+    outputs:
+      - extract_from: add_timestamp
+        conditions:
+          - type: vrl
+            source: |
+              assert_eq!(.index, "blox-market-" + format_timestamp!(.timestamp, "%Y.%m.%d", "UTC"))
