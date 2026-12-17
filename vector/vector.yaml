@@ -24,6 +24,8 @@ transforms:
         "unity-events-aigotchi-" + format_timestamp!(.timestamp, "%Y.%m.%d", "UTC")
       } else if .game == "BloxMarket" {
         "blox-market-" + format_timestamp!(.timestamp, "%Y.%m.%d", "UTC")
+      } else if .game == "ArmyOfEggs" {
+        "army-of-eggs-" + format_timestamp!(.timestamp, "%Y.%m.%d", "UTC")
       } else {
         "unity-events"
       }
